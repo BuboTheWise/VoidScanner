@@ -30,7 +30,7 @@ jobs:
 
       # --- 2. Android SDK (auto-detect preinstalled on runner) ---
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v6
+        uses: android-actions/setup-android@v5
 
       # --- 3. Cache Gradle ---
       - name: Cache Gradle
