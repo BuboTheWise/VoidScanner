@@ -28,6 +28,7 @@ jobs:
   build-and-deploy:
     name: Build and Deploy F-Droid Repo
     runs-on: ubuntu-latest
+    environment: github-pages
     
     steps:
       - uses: actions/checkout@v4
@@ -98,3 +99,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          environment: github-pages
