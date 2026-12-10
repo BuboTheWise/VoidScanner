@@ -43,16 +43,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      # --- 4. Assemble APKs ---
+      # --- 4. Assemble debug APK ---
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --no-daemon
-        working-directory: app
 
+      # --- 5. Assemble release APK ---
       - name: Assemble release APK
         run: ./gradlew :app:assembleRelease --no-daemon
-        working-directory: app
 
-      # --- 5. Unit tests ---
+      # --- 6. Unit tests ---
       - name: Run unit tests
         run: ./gradlew :app:test --no-daemon
-        working-directory: app
