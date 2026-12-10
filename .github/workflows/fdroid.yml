@@ -54,10 +54,7 @@ jobs:
 
       # --- 3. Download Android SDK (for build) ---
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: 9477386
-          packages: "platforms;android-35,build-tools;35.0.0"
+        uses: android-actions/setup-android@v4
 
       # --- 4. Build APKs ---
       - name: Build debug APK
