@@ -74,22 +74,20 @@ jobs:
       - name: Install fdroidserver
         run: pip install --upgrade fdroidserver
 
-      # --- 6. Update F-Droid repo index with both APKs ---
+      # --- 6. Update F-Droid repo with both APKs ---
       - name: Update F-Droid repo
         run: |
           VERSION_NAME=$(grep APP_VERSION_NAME gradle.properties | cut -d'=' -f2)
           
           echo "=== Adding debug APK ==="
-          fdroid update -a app/build/outputs/apk/debug/app-debug.apk --source-dir .
           cp app/build/outputs/apk/debug/app-debug.apk fdroid/repo/void-scanner-${VERSION_NAME}-debug.apk
           
           echo "=== Adding release APK ==="
-          fdroid update -a app/build/outputs/apk/release/app-release.apk --source-dir .
           cp app/build/outputs/apk/release/app-release.apk fdroid/repo/void-scanner-${VERSION_NAME}-release.apk
           
           # Update repo index in place
           cd fdroid/repo
-          fdroid update -w .. --signindex=false || true
+          fdroid update -c --rename-apks --use-date-from-apk -w || true
           
       # --- 7. Deploy to GitHub Pages ===
       - name: Upload Pages artifact
